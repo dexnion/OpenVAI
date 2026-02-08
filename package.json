@@ -1,0 +1,47 @@
+{
+  "name": "openvrai",
+  "description": "An open-source reminiscence AI platform",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^3.8.1",
+    "@ricky0123/vad-react": "^0.0.36",
+    "@ricky0123/vad-web": "^0.0.30",
+    "@types/react-speech-recognition": "^3.9.6",
+    "copy-webpack-plugin": "^13.0.1",
+    "next": "16.1.6",
+    "openai": "^6.18.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-icons": "^5.5.0",
+    "react-speech-recognition": "^4.0.1",
+    "rooks": "^9.5.0",
+    "sharp": "^0.34.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.1.6",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  },
+  "ignoreScripts": [
+    "sharp",
+    "unrs-resolver"
+  ],
+  "trustedDependencies": [
+    "onnxruntime-node",
+    "protobufjs",
+    "sharp",
+    "unrs-resolver"
+  ]
+}
