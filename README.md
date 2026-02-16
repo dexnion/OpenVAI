@@ -1,1 +1,1 @@
-# openvai
+# openvrai

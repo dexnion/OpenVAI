@@ -5,29 +5,34 @@ import { FaMicrophone, FaMicrophoneSlash } from "react-icons/fa6";
 import SpeechRecognition, {
   useSpeechRecognition,
 } from "react-speech-recognition";
-import { useLocalstorageState } from "rooks";
 
 export default function Home() {
-  const [mute, setMute] = useState(false);
+  const [mute, setMute] = useState(true);
   const SPEECHRECOGNITION = useSpeechRecognition();
   const previousText = useRef("");
-  const [conversationHistory, setConversationHistory] = useLocalstorageState(
-    "conversationHistory",
-    [],
-  );
+  const [conversationHistory, setConversationHistory] = useState([]);
+  const [aiSpeaking, setAISpeaking] = useState(false);
+  const [setup, setSetup] = useState(false);
+  const audioRef = useRef(null);
 
   useEffect(() => {
     // Mute logic
     if (!mute) {
-      // new Audio("/VoiceMode.mp3").play();
+      if (!setup) {
+        new Audio("/VoiceMode.mp3").play();
+        setSetup(true);
+      }
       SpeechRecognition.startListening({
         continuous: true,
         interimResults: true,
       });
     } else {
+      if (setup) {
+        new Audio("/Muted.mp3").play();
+      }
       SpeechRecognition.stopListening();
       SPEECHRECOGNITION.resetTranscript();
-      new Audio("/Muted.mp3").play();
+      setSetup(false);
       return;
     }
     // Recognition & Send to AI logic
@@ -65,16 +70,26 @@ export default function Home() {
           }),
         })
       ).json();
-      new Audio(data.audioURL).play();
+      setConversationHistory(data.conversationHistory);
+      audioRef.current = new Audio();
+      audioRef.current.preload = "auto";
+      audioRef.current.src = data.audioURL;
+      audioRef.current.play();
     }
     recognizeAndSend();
   }, [mute, SPEECHRECOGNITION.finalTranscript]);
 
   return (
     <div className="flex items-center justify-center w-screen h-screen">
+      <p
+        aria-label={`${conversationHistory[conversationHistory.length - 1]?.content}`}
+      >
+        {conversationHistory[conversationHistory.length - 1]?.content}
+      </p>
       <a
         className="bg-zinc-800 hover:bg-zinc-900 transition-colors text-2xl
         p-5 rounded-full shadow-md  hover:text-gray-300 hover:cursor-pointer focus:animate-ping"
+        aria-label="Toggle Mute"
         onClick={() => {
           setMute(!mute);
         }}

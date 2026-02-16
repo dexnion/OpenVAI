@@ -3,31 +3,30 @@ import OpenAI from "openai";
 
 export async function POST(data: NextRequest) {
   const jsonData = await data.json();
-  const conversationHistory = [
+  let conversationHistory = [
     {
       role: "system",
       content:
-        "You are a LLM for blind patients. Be concise while talking to the user, please (we do NOT want to waste money over autotalk). SPEAK BRO, SPEAK. THE USER IS BLIND",
+        "You are a AI to assist blind patients. Be concise while talking to the user, please (we do NOT want to waste money over autotalk). SPEAK BRO, SPEAK. THE USER IS BLIND",
     },
   ];
 
   const client = new OpenAI({
     baseURL: process.env.BASE_URL,
-    apiKey: process.env.API_KEY,
+    apiKey: process.env.AI_API,
   });
 
   if (jsonData.conversationHistory.length != 0) {
-    conversationHistory.push(jsonData.conversationHistory);
+    conversationHistory = jsonData.conversationHistory;
   }
   conversationHistory.push({
     role: "user",
     content: jsonData.text,
   });
-  console.log(conversationHistory);
 
   // Send to LLM and get a response, store to conversationHistory.
   const response = await client.chat.completions.create({
-    model: "openai/gpt-oss-120b",
+    model: "google/gemini-3-flash-preview",
     messages: conversationHistory,
     max_completion_tokens: 200,
   });
@@ -59,9 +58,10 @@ export async function POST(data: NextRequest) {
     },
   );
   const voiceResponseJSON = await voiceResponse.json();
+  console.log(voiceResponseJSON);
   // Return a response from NextJS.
   return NextResponse.json({
-    conversationHistory: [],
+    conversationHistory: conversationHistory,
     audioURL: voiceResponseJSON.outcome.audio_url,
   });
 }
