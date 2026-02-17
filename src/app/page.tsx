@@ -32,6 +32,7 @@ export default function Home() {
       }
       SpeechRecognition.stopListening();
       SPEECHRECOGNITION.resetTranscript();
+      previousText.current = "";
       setSetup(false);
       return;
     }
@@ -55,7 +56,6 @@ export default function Home() {
       } else {
         previousText.current = text;
       }
-      console.error(conversationHistory);
       /*
         Does 2 things:
         1.) Fetches the AI data from the API,
@@ -71,25 +71,29 @@ export default function Home() {
         })
       ).json();
       setConversationHistory(data.conversationHistory);
+      // idek, i give up w/making this work
       audioRef.current = new Audio();
-      audioRef.current.preload = "auto";
       audioRef.current.src = data.audioURL;
+      audioRef.current.preload = "auto";
       audioRef.current.play();
     }
     recognizeAndSend();
   }, [mute, SPEECHRECOGNITION.finalTranscript]);
 
   return (
-    <div className="flex items-center justify-center w-screen h-screen">
+    <div className="flex flex-col items-center justify-center w-screen h-screen">
       <p
-        aria-label={`${conversationHistory[conversationHistory.length - 1]?.content}`}
+        aria-label="generated-text"
+        className="text-3xl font-bold text-center"
+        aria-valuetext={`${conversationHistory[conversationHistory.length - 1]?.content}`}
       >
         {conversationHistory[conversationHistory.length - 1]?.content}
       </p>
+      <br />
       <a
         className="bg-zinc-800 hover:bg-zinc-900 transition-colors text-2xl
         p-5 rounded-full shadow-md  hover:text-gray-300 hover:cursor-pointer focus:animate-ping"
-        aria-label="Toggle Mute"
+        aria-label="Toggle Mute/Unmute"
         onClick={() => {
           setMute(!mute);
         }}

@@ -7,7 +7,7 @@ export async function POST(data: NextRequest) {
     {
       role: "system",
       content:
-        "You are a AI to assist blind patients. Be concise while talking to the user, please (we do NOT want to waste money over autotalk). SPEAK BRO, SPEAK. THE USER IS BLIND",
+        "You are Gemini-3-Flash, supercharged to be a helpful voice mode AI. Be concise while talking to the user, please (we do NOT want to waste money over autotalk). SPEAK BRO, SPEAK.",
     },
   ];
 
